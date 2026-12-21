@@ -1,0 +1,214 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: 'Cormorant Garamond', Georgia, serif;
+    --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+
+    --sky-zenith: #06091a;
+    --sky-upper: #0e1435;
+    --sky-mid: #1b1c47;
+    --sky-twilight: #2d224f;
+    --sky-horizon: #3c2954;
+    --paper-tag-bg: rgba(249, 241, 226, 0.94);
+    --paper-tag-ink: #241914;
+    --paper-tag-muted: #6c5749;
+    --warm-glow: #ffbe6b;
+  }
+
+  html,
+  body,
+  #root {
+    min-height: 100%;
+    font-family: var(--font-sans);
+    background-color: var(--sky-zenith);
+    color: #f5efe6;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+/* Full-bleed night sky gradient: deep indigo to muted twilight violet */
+.night-sky-gradient {
+  background: linear-gradient(
+    180deg,
+    #060919 0%,
+    #0c1230 22%,
+    #181a44 48%,
+    #29204d 72%,
+    #3a2956 88%,
+    #251b3a 100%
+  );
+}
+
+/* Staggered lantern bobbing + gentle sway */
+@keyframes lantern-float {
+  0% {
+    transform: translate3d(0, 0px, 0) rotate(calc(var(--sway-deg, 1.8deg) * -1));
+  }
+  25% {
+    transform: translate3d(2px, calc(var(--bob-px, 8px) * -0.6), 0)
+      rotate(calc(var(--sway-deg, 1.8deg) * 0.4));
+  }
+  50% {
+    transform: translate3d(0, calc(var(--bob-px, 8px) * -1), 0)
+      rotate(var(--sway-deg, 1.8deg));
+  }
+  75% {
+    transform: translate3d(-2px, calc(var(--bob-px, 8px) * -0.45), 0)
+      rotate(calc(var(--sway-deg, 1.8deg) * -0.35));
+  }
+  100% {
+    transform: translate3d(0, 0px, 0) rotate(calc(var(--sway-deg, 1.8deg) * -1));
+  }
+}
+
+.lantern-bob {
+  will-change: transform;
+  animation-name: lantern-float;
+  animation-duration: var(--float-duration, 6.4s);
+  animation-delay: var(--float-delay, 0s);
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  transform-origin: center 18%;
+}
+
+/* Newly released lantern rising from the wooden dock up to its target altitude */
+@keyframes lantern-rise-from-dock {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, var(--rise-distance, 58vh), 0) scale(0.76);
+  }
+  16% {
+    opacity: 1;
+  }
+  72% {
+    opacity: 1;
+    transform: translate3d(0, -10px, 0) scale(1.04);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0px, 0) scale(1);
+  }
+}
+
+.lantern-rising {
+  will-change: transform, opacity;
+  animation: lantern-rise-from-dock 1.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Toast entrance */
+@keyframes toast-enter {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.toast-enter {
+  animation: toast-enter 220ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Slow drifting cloud layers */
+@keyframes cloud-drift-slow {
+  0% {
+    transform: translate3d(-6%, 0, 0);
+  }
+  50% {
+    transform: translate3d(6%, 0, 0);
+  }
+  100% {
+    transform: translate3d(-6%, 0, 0);
+  }
+}
+
+@keyframes cloud-drift-slower {
+  0% {
+    transform: translate3d(5%, 0, 0);
+  }
+  50% {
+    transform: translate3d(-7%, 0, 0);
+  }
+  100% {
+    transform: translate3d(5%, 0, 0);
+  }
+}
+
+.cloud-layer-back {
+  will-change: transform;
+  animation: cloud-drift-slower 68s ease-in-out infinite;
+}
+
+.cloud-layer-front {
+  will-change: transform;
+  animation: cloud-drift-slow 46s ease-in-out infinite;
+}
+
+/* Subtle star twinkle */
+@keyframes star-twinkle {
+  0%,
+  100% {
+    opacity: var(--star-min-opacity, 0.25);
+  }
+  50% {
+    opacity: var(--star-max-opacity, 0.9);
+  }
+}
+
+.star-dot {
+  animation-name: star-twinkle;
+  animation-duration: var(--star-duration, 4.5s);
+  animation-delay: var(--star-delay, 0s);
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+
+/* Warm inner candle breath */
+@keyframes lantern-glow-pulse {
+  0%,
+  100% {
+    opacity: 0.72;
+  }
+  50% {
+    opacity: 0.96;
+  }
+}
+
+.lantern-flame-glow {
+  animation: lantern-glow-pulse 3.6s ease-in-out infinite;
+}
+
+/* String light warm shimmer */
+@keyframes bulb-shimmer {
+  0%,
+  100% {
+    opacity: 0.82;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.dock-bulb {
+  animation: bulb-shimmer var(--bulb-duration, 3.8s) ease-in-out var(--bulb-delay, 0s) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lantern-bob,
+  .lantern-rising,
+  .cloud-layer-back,
+  .cloud-layer-front,
+  .star-dot,
+  .lantern-flame-glow,
+  .dock-bulb,
+  .toast-enter {
+    animation: none !important;
+    will-change: auto;
+  }
+}

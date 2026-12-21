@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="630" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#060919"/>
+      <stop offset="45%" stop-color="#181a44"/>
+      <stop offset="85%" stop-color="#3a2956"/>
+      <stop offset="100%" stop-color="#1e152f"/>
+    </linearGradient>
+    <linearGradient id="lan" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ff9d47"/>
+      <stop offset="55%" stop-color="#ffc66d"/>
+      <stop offset="100%" stop-color="#fff2c2"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffbe6b" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#ffbe6b" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <!-- Stars -->
+  <circle cx="140" cy="95" r="2.2" fill="#fff7e2" fill-opacity="0.8"/>
+  <circle cx="310" cy="68" r="1.6" fill="#fff7e2" fill-opacity="0.6"/>
+  <circle cx="540" cy="112" r="2" fill="#fff7e2" fill-opacity="0.7"/>
+  <circle cx="790" cy="78" r="2.4" fill="#fff7e2" fill-opacity="0.85"/>
+  <circle cx="1060" cy="140" r="1.8" fill="#fff7e2" fill-opacity="0.7"/>
+  <!-- Crescent moon -->
+  <path d="M1055 128a36 36 0 0 1-36-54 36 36 0 1 0 48 47 35 35 0 0 1-12 7Z" fill="#f8dfac"/>
+  <!-- Floating lanterns -->
+  <circle cx="240" cy="240" r="95" fill="url(#glow)"/>
+  <path d="M222 195 C228 188, 252 188, 258 195 C271 207, 275 230, 267 258 C263 271, 257 281, 253 285 L227 285 C223 281, 217 271, 213 258 C205 230, 209 207, 222 195 Z" fill="url(#lan)"/>
+  <circle cx="950" cy="290" r="85" fill="url(#glow)"/>
+  <path d="M934 252 C940 246, 960 246, 966 252 C977 262, 980 282, 974 306 C970 317, 965 326, 962 329 L938 329 C935 326, 930 317, 926 306 C920 282, 923 262, 934 252 Z" fill="url(#lan)"/>
+  <!-- Distant hills & dock -->
+  <path d="M0 490 Q240 430 480 470 Q760 420 1020 465 Q1120 450 1200 472 L1200 630 L0 630 Z" fill="#17112b"/>
+  <rect x="0" y="565" width="1200" height="65" fill="#1c1414"/>
+  <!-- Title -->
+  <text x="600" y="305" text-anchor="middle" fill="#fff7ea" font-family="Georgia, serif" font-size="76" font-weight="600">Lantern Sky</text>
+  <text x="600" y="362" text-anchor="middle" fill="#f5d7a8" font-family="sans-serif" font-size="26">Write a secret note. Release a glowing lantern into the night.</text>
+</svg>
