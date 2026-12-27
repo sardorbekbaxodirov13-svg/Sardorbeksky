@@ -24,9 +24,16 @@ export function LanternModal({
 }: LanternModalProps) {
   const closeBtnRef = useRef<HTMLButtonElement>(null);
 
+  const lanternId = item?.lantern.id ?? null;
+
+  useEffect(() => {
+    if (lanternId) {
+      closeBtnRef.current?.focus();
+    }
+  }, [lanternId]);
+
   useEffect(() => {
     if (!item) return;
-    closeBtnRef.current?.focus();
 
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
